@@ -1,3 +1,7 @@
+#Name:Rokhaya Diagne
+#Date:12/12/2025
+#The program reads monthly Ohio Unemployment Rate data from a CSV file, processes  the data 
+# and then plots the results as a graph using Matplotlib.
 from pathlib import Path
 import csv
 import matplotlib.pyplot as plt
@@ -20,13 +24,13 @@ def main():
 
 
 def append_data(reader, dates: list, ohur: list):
-
+    """Appends valid date and rate data from the reader to the lists, handling errors."""
     for row in reader:
         try:
             current_date = datetime.strptime(row[0], '%Y-%m-%d')
             rate = float(row[1])
         except ValueError as e:
-            raise ValueError("Data not found.")
+            return None
         else:
             dates.append(current_date)
             ohur.append(rate)
